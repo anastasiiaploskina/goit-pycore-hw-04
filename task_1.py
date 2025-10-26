@@ -7,10 +7,8 @@ def total_salary(path):
     try:
         with open(path, "r", encoding="utf-8") as f:
             for line in f:
-                # Raise Exception if file doesn't exist
                 if not line:
                     raise Exception
-                # Raise ValueError if file sctructure is invalid
                 elif "," not in line:
                     raise ValueError
                 else:

@@ -1,6 +1,11 @@
 import re
 
 
+TOTAL_HELP_WIDTH = 120
+COMMAND_COLUMN_WIDTH = 25
+FORMAT_COLUMN_WIDTH = 30
+
+
 # Stores all the commands available in the bot (used in get_help() function)
 COMMAND_REGISTRY = [  # command column width - 25, format column width - 30, description column width - 65, total width 120
     {
@@ -11,11 +16,11 @@ COMMAND_REGISTRY = [  # command column width - 25, format column width - 30, des
     {
         "command": "add [NAME] [PHONE]",
         "format": "add Anna +380633727223",
-        "description": "Add new contact to your contacts list"
+        "description": "Add new contact to your contacts list."
     },
     {
         "command": "change [NAME] [PHONE]",
-        "format": "change Ivan +380637927223",
+        "format": "change Daniil +380637927223",
         "description": "Change a specified contact's phone number."
     },
     {
@@ -84,6 +89,7 @@ def change_number(args, contacts):
     contacts.update({name: phone})
     return "Contact changed."
 
+
 # Show phone number of a specified contact if contact with such a name exists, otherwise return corresponding error message
 def show_phone(args, contacts):
     name = args
@@ -96,6 +102,7 @@ def show_phone(args, contacts):
     # If no issues found, show the phone number of the specified contact
     phone = contacts.get(user)
     return f"{user}'s phone number is {phone}."
+
 
 # Show all contacts within a box, if there are no contacts show empty box
 def show_all_contacts(contacts):
@@ -121,25 +128,23 @@ def show_all_contacts(contacts):
     # Join all list's components with "\n" and return the box as a string
     return "\n".join(users_lines)
 
+
 # Dynamic help box, assosiated with COMMAND REGISTRY constant 
 def get_help():
-    TOTAL_WIDTH = 120
-    COMMAND_COLUMN_WIDTH = 25
-    FORMAT_COLUMN_WIDTH = 30
     help_lines = []
 
     # Create an upper part of the box and append it to a list
-    help_lines.append("╔" + "═" * TOTAL_WIDTH + "╗")
-    header_text = f"ASSISTANT BOT'S HELP".center(TOTAL_WIDTH)
+    help_lines.append("╔" + "═" * TOTAL_HELP_WIDTH + "╗")
+    header_text = f"ASSISTANT BOT'S HELP".center(TOTAL_HELP_WIDTH)
     help_lines.append("║" + header_text + "║")
-    help_lines.append("╟" + "─" * TOTAL_WIDTH + "╢")
+    help_lines.append("╟" + "─" * TOTAL_HELP_WIDTH + "╢")
     
     utility_line = ("Command".ljust(COMMAND_COLUMN_WIDTH) +
                     "Example".ljust(FORMAT_COLUMN_WIDTH) +
                     "Description")
 
-    help_lines.append("║" + utility_line.ljust(TOTAL_WIDTH) + "║")
-    help_lines.append("╟" + "─" * TOTAL_WIDTH + "╢")
+    help_lines.append("║" + utility_line.ljust(TOTAL_HELP_WIDTH) + "║")
+    help_lines.append("╟" + "─" * TOTAL_HELP_WIDTH + "╢")
 
     # Loop over commands list, create lines for them and add them to the list
     for item in COMMAND_REGISTRY:
@@ -147,11 +152,11 @@ def get_help():
         example = item["format"].ljust(FORMAT_COLUMN_WIDTH)
         description = item["description"]
 
-        line = f"{command}{example}{description}".ljust(TOTAL_WIDTH)
+        line = f"{command}{example}{description}".ljust(TOTAL_HELP_WIDTH)
         help_lines.append("║" + line + "║")
     
     # Add a bottom part of the box to the list
-    help_lines.append("╚" + "═" * TOTAL_WIDTH + "╝")
+    help_lines.append("╚" + "═" * TOTAL_HELP_WIDTH + "╝")
 
     # Join all list's components with "\n" and return the box as a string
     return "\n".join(help_lines)
@@ -166,7 +171,7 @@ def main():
         command, *args = parse_input(user_input)
 
         if command in ["close", "exit"]:
-            print("Good bye!")
+            print("Goodbye!")
             break
         elif command == "hello":
             print("How can I help you?")
